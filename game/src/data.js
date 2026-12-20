@@ -109,4 +109,5 @@ export const COUNTS = {
   refits: REFITS.length,
   feats: FEATS.length,
   lakes: LAKES.length,
+  towns: TOWNS.length,
 };

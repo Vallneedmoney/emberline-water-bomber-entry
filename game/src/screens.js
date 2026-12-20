@@ -40,7 +40,7 @@ export function drawHangar(ctx, W, H, S) {
   buttons.length = 0;
   bg(ctx, W, H);
   title(ctx, W, 'EMBERLINE',
-    `${COUNTS.sorties} SORTIES · ${COUNTS.stages} STAGES · ${COUNTS.fronts} FIRE FRONTS · ${COUNTS.bombers} BOMBERS · ${COUNTS.refits} REFITS · ${COUNTS.feats} FEATS · ${COUNTS.lakes} LAKES`);
+    `${COUNTS.sorties} SORTIES · ${COUNTS.stages} STAGES · ${COUNTS.fronts} FIRE FRONTS · ${COUNTS.bombers} BOMBERS · ${COUNTS.refits} REFITS · ${COUNTS.feats} FEATS · ${COUNTS.lakes} LAKES · ${COUNTS.towns} TOWNS`);
   ctx.font = '800 17px system-ui'; ctx.textAlign = 'right'; ctx.fillStyle = '#ffe9b0';
   ctx.fillText(`CREDITS ${S.credits.toLocaleString()}`, W - 26, 52);
   ctx.font = '700 14px system-ui'; ctx.fillStyle = '#9fc6d2';

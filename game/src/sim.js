@@ -123,6 +123,24 @@ export function step(f, ctl, dt) {
 
   fireStep(f.fire, dt, s.wind);
 
+  // spot-fire outbreaks: embers jump downwind and ignite a fresh cell,
+  // so a knocked-down front can flare again if you dawdle on the lake
+  f.spotT = (f.spotT || 0) + dt;
+  if (f.stage === 1 && f.spotT > 46 && f.fire.total > f.knockdown) {
+    f.spotT = 0;
+    const a = Math.random() * Math.PI * 2;
+    f.fire.cells.push({
+      x: f.fire.cx + Math.cos(a) * 900 + s.wind * 22,
+      y: f.fire.cy + Math.sin(a) * 700,
+      heat: 0.85, phase: Math.random() * 9,
+    });
+    say(f, 'SPOT FIRE — EMBERS JUMPED THE LINE');
+    f.events.push('spot');
+  }
+
+  // thermal column over the fire: free lift, paid for in heat damage
+  if (fd < 700 && agl < 900) f.alt += dt * 46 * (1 - fd / 700);
+
   // drop control
   if (ctl.drop && f.water > st.tank * 0.25 && f.dropping <= 0) {
     const lead = 0.55; // water carries forward of the release point

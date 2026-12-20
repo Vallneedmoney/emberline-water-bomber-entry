@@ -40,4 +40,5 @@ export function sfx(name) {
   else if (name === 'land') blip(220, 0.3, 'triangle', 0.12, -60);
   else if (name === 'crash') blip(90, 0.9, 'sawtooth', 0.2, -50);
   else if (name === 'buy') blip(980, 0.16, 'triangle', 0.09, 220);
+  else if (name === 'spot') { blip(1180, 0.18, 'square', 0.06); setTimeout(() => blip(1180, 0.18, 'square', 0.06), 200); }
 }

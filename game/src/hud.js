@@ -60,7 +60,8 @@ export function drawHud(ctx, W, H, f, career) {
   dial(ctx, 82, H - 96, 42, f.speed / 180, '#37d5e8', 'SPEED KT', String(Math.round(f.speed)));
   dial(ctx, 196, H - 96, 42, f.alt / 3200, '#ffd76a', 'ALTITUDE FT', String(Math.round(f.alt)));
   dial(ctx, 310, H - 96, 42, f.heading / 360, '#7ee787', 'HEADING °', String(Math.round(f.heading)).padStart(3, '0'));
-  ctx.font = '700 13px system-ui'; ctx.textAlign = 'left'; ctx.fillStyle = '#cfe8ee';
+  ctx.font = '700 13px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = (f.agl || 0) < 220 && !f.overLake ? '#ff8a7a' : '#cfe8ee';
   ctx.fillText(`AGL ${Math.max(0, Math.round(f.agl || 0))} FT · WIND ${f.sortie.wind} KT · ${f.climbRate >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(f.climbRate || 0))} FPM`, 30, H - 24);
 
   // systems bottom-right: fuel, water, hull, throttle
